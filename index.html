@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Creative Studio — kumpulan alat AI untuk kreativitas dan produktivitas.">
+<title>AI Creative Studio</title>
+<style>
+:root{--ink:#182033;--muted:#687386;--line:#e8ebf1;--soft:#f7f8fc;--brand:#635bdb;--brand2:#8b83ff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.4px}
+.logo{width:38px;height:38px;border-radius:12px;background:#eeedff;color:var(--brand);display:grid;place-items:center;font-size:20px}
+.links{display:flex;gap:25px;color:#5e6879;font-size:14px}.links a:hover{color:var(--brand)}
+.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:#5149c8}.btn.light{background:#f0efff;color:var(--brand)}.btn.outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:76px 0 54px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#f1f0ff 0,white 62%)}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#f0efff;color:#554dc8;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:750}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-2.4px;margin:20px auto 16px;max-width:780px}
+.grad{background:linear-gradient(90deg,#625bd7,#9b69dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;max-width:620px;margin:0 auto 25px}
+.search{max-width:570px;margin:28px auto 0;display:flex;gap:8px;padding:7px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 10px 35px #28345b0c}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:9px 12px;font:inherit}
+.section{padding:46px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+h2{font-size:25px;letter-spacing:-.7px;margin:0}.sub{color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:17px;padding:20px;background:#fff;transition:.2s;min-width:0}
+.card:hover{border-color:#cbc8ff;box-shadow:0 12px 30px #25245b0b;transform:translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.ico{width:45px;height:45px;border-radius:13px;background:#f1f0ff;color:var(--brand);display:grid;place-items:center;font-size:22px}
+.tag{font-size:11px;font-weight:750;color:#647084;background:#f3f5f8;padding:5px 8px;border-radius:20px}
+.tag.premium{background:#fff4df;color:#9b6810}
+.card h3{margin:0 0 5px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;min-height:42px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:17px;font-size:13px}
+.card-foot a{color:var(--brand);font-weight:750}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:25px}
+.tool-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 7px}
+select,textarea,input[type=text]{width:100%;border:1px solid #e0e4ec;border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:inherit;outline-color:#a9a4ff}
+textarea{min-height:155px;resize:vertical}
+.field{margin-bottom:14px}.output{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:155px;white-space:pre-wrap;color:#394357;font-size:14px}
+.note{font-size:12px;color:var(--muted);margin-top:9px}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:16px}.price-card{border:1px solid var(--line);border-radius:18px;padding:23px}.price-card.featured{border:1.5px solid #aaa5ff;background:linear-gradient(150deg,#f8f7ff,#fff)}
+.price{font-size:30px;font-weight:850;letter-spacing:-1px;margin:10px 0}.price small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
+ul{padding-left:19px;color:var(--muted);font-size:14px}li{margin:7px 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.empty{padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:760px){.links{display:none}.grid{grid-template-columns:repeat(2,1fr)}.tool-layout{grid-template-columns:1fr}.hero{padding:55px 0 40px}.section{padding:35px 0}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}h1{letter-spacing:-1.5px}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">✦</span> AI Creative Studio</a>
+<nav class="links"><a href="#tools">AI Tools</a><a href="#generator">Prompt Studio</a><a href="#pricing">Paket</a></nav>
+<a class="btn light" href="#tools">Jelajahi AI <span>↗</span></a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="pill">✦ Ruang kreatif bertenaga AI</span>
+<h1>Ide hebat dimulai dari <span class="grad">satu tempat.</span></h1>
+<p>Jelajahi alat AI untuk gambar, musik, video, tulisan, dan produktivitas dalam satu studio sederhana.</p>
+<a class="btn" href="#tools">Jelajahi semua alat <span>→</span></a>
+<div class="search"><input id="search" type="text" placeholder="Cari alat AI, misalnya: gambar, musik..."><button class="btn" id="searchBtn">Cari</button></div>
+</div></section>
+
+<section class="section wrap" id="tools">
+<div class="section-head"><div><h2>Jelajahi AI Tools</h2><p class="sub">Pilih alat sesuai kebutuhan kreatifmu.</p></div><span class="tag">6 kategori</span></div>
+<div class="grid" id="toolGrid">
+<article class="card" data-terms="gambar image foto ilustrasi"><div class="card-top"><span class="ico">▧</span><span class="tag">Gratis</span></div><h3>AI Image Prompt</h3><p>Buat prompt terarah untuk ilustrasi, foto, karakter, dan desain.</p><div class="card-foot"><span>Prompt Studio</span><a href="#generator" data-kind="image">Coba alat →</a></div></article>
+<article class="card" data-terms="musik music lagu audio"><div class="card-top"><span class="ico">♫</span><span class="tag">Gratis</span></div><h3>AI Music Prompt</h3><p>Susun ide genre, suasana, instrumen, tempo, dan karakter vokal.</p><div class="card-foot"><span>Prompt Studio</span><a href="#generator" data-kind="music">Coba alat →</a></div></article>
+<article class="card" data-terms="video film storyboard kamera"><div class="card-top"><span class="ico">▷</span><span class="tag">Gratis</span></div><h3>AI Video Prompt</h3><p>Rancang adegan, gerakan kamera, pencahayaan, dan suasana video.</p><div class="card-foot"><span>Prompt Studio</span><a href="#generator" data-kind="video">Coba alat →</a></div></article>
+<article class="card" data-terms="chat chatbot asisten tanya"><div class="card-top"><span class="ico">✧</span><span class="tag premium">Integrasi API</span></div><h3>AI Chat Assistant</h3><p>Asisten percakapan untuk menjawab pertanyaan dan mencari ide.</p><div class="card-foot"><span>Segera hadir</span><a href="#pricing">Pelajari →</a></div></article>
+<article class="card" data-terms="tulisan writer artikel cerita"><div class="card-top"><span class="ico">✎</span><span class="tag">Gratis</span></div><h3>AI Writer</h3><p>Buat kerangka artikel, deskripsi, caption, dan ide tulisan.</p><div class="card-foot"><span>Prompt Studio</span><a href="#generator" data-kind="writer">Coba alat →</a></div></article>
+<article class="card" data-terms="coding kode program website"><div class="card-top"><span class="ico">⌘</span><span class="tag premium">Integrasi API</span></div><h3>AI Coding Helper</h3><p>Bantu rencanakan kode, fitur website, dan dokumentasi program.</p><div class="card-foot"><span>Segera hadir</span><a href="#pricing">Pelajari →</a></div></article>
+</div><p class="note">Info: label “Integrasi API” berarti layanan AI sungguhan belum tersambung pada versi demo ini.</p>
+</section>
+
+<section class="section" id="generator" style="background:#fafaff;border-top:1px solid #f0f0f5;border-bottom:1px solid #f0f0f5">
+<div class="wrap">
+<div class="section-head"><div><h2>Prompt Studio</h2><p class="sub">Buat dan salin prompt AI langsung dari website.</p></div><span class="tag">Bisa digunakan</span></div>
+<div class="panel tool-layout">
+<div>
+<div class="field"><label for="kind">Jenis prompt</label><select id="kind"><option value="image">AI Image</option><option value="music">AI Music</option><option value="video">AI Video</option><option value="writer">AI Writer</option></select></div>
+<div class="field"><label for="subject">Ide atau topik</label><input id="subject" type="text" placeholder="Contoh: kota futuristik saat malam"></div>
+<div class="field"><label for="style">Gaya / suasana</label><select id="style"><option>Modern dan sinematik</option><option>Realistis dan detail</option><option>Minimalis dan elegan</option><option>Emosional dan atmosferik</option><option>Ceria dan penuh warna</option></select></div>
+<button class="btn" id="make">✦ Buat prompt</button>
+</div>
+<div><label>Hasil prompt</label><div class="output" id="output">Prompt yang kamu buat akan muncul di sini.</div><div style="display:flex;gap:9px;margin-top:12px"><button class="btn light" id="copy">Salin prompt</button><button class="btn outline" id="clear">Hapus</button></div><p class="note" id="status" aria-live="polite">Generator ini bekerja langsung di browser.</p></div>
+</div>
+</div></section>
+
+<section class="section wrap" id="pricing">
+<div class="section-head"><div><h2>Paket keanggotaan</h2><p class="sub">Mulai gratis, tingkatkan saat fitur premium siap.</p></div></div>
+<div class="pricing">
+<div class="price-card"><span class="tag">FREE</span><div class="price">Rp0 <small>/ selamanya</small></div><p class="sub">Untuk mulai berkreasi.</p><ul><li>Akses katalog alat AI</li><li>Generator prompt dasar</li><li>Salin hasil prompt</li></ul><a class="btn light" href="#generator">Mulai gratis</a></div>
+<div class="price-card featured"><span class="tag premium">PREMIUM · RENCANA</span><div class="price">Segera hadir</div><p class="sub">Untuk kreator yang membutuhkan fitur lebih.</p><ul><li>Template prompt eksklusif</li><li>Riwayat dan koleksi prompt</li><li>Akses layanan AI terintegrasi</li></ul><button class="btn outline" id="premiumBtn">Lihat status</button><p class="note">Pembayaran dan akun premium belum diaktifkan.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>© 2026 AI Creative Studio</span><span>Dibuat untuk mendukung kreativitas.</span></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+function buildPrompt(){
+ const kind=$('kind').value, subject=$('subject').value.trim(), style=$('style').value;
+ if(!subject){$('status').textContent='Isi ide atau topik terlebih dahulu.';$('subject').focus();return}
+ const templates={
+ image:`Create a ${style.toLowerCase()} visual of ${subject}. Rich composition, carefully controlled lighting, coherent colors, fine details, natural proportions, high-quality rendering. No text, no watermark.`,
+ music:`Create an original ${style.toLowerCase()} music concept about ${subject}. Define the genre, tempo, key mood, instrumentation, arrangement progression, dynamics, and production texture. Keep the arrangement cohesive and memorable.`,
+ video:`Create a ${style.toLowerCase()} video scene about ${subject}. Describe the setting, subject action, shot size, camera movement, lighting, color palette, atmosphere, and transition. Maintain visual continuity throughout the scene.`,
+ writer:`Write a clear, engaging piece about ${subject} in a ${style.toLowerCase()} tone. Start with a strong opening, organize ideas logically, use natural language, and end with a useful takeaway. Avoid unsupported claims.`
+ };
+ $('output').textContent=templates[kind];$('status').textContent='Prompt berhasil dibuat. Kamu bisa menyalinnya.';
+}
+$('make').addEventListener('click',buildPrompt);
+$('copy').addEventListener('click',async()=>{const t=$('output').textContent;if(t==='Prompt yang kamu buat akan muncul di sini.')return;try{await navigator.clipboard.writeText(t);$('status').textContent='Prompt berhasil disalin.'}catch(e){$('status').textContent='Pilih dan salin teks prompt secara manual.'}});
+$('clear').addEventListener('click',()=>{$('subject').value='';$('output').textContent='Prompt yang kamu buat akan muncul di sini.';$('status').textContent='Kolom dibersihkan.'});
+$('searchBtn').addEventListener('click',filterTools);
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')filterTools()});
+function filterTools(){const q=$('search').value.toLowerCase().trim();let count=0;document.querySelectorAll('.card').forEach(c=>{const show=!q||c.dataset.terms.includes(q)||c.innerText.toLowerCase().includes(q);c.classList.toggle('hidden',!show);if(show)count++});if(!count){$('toolGrid').innerHTML='<div class="empty">Belum ada alat yang cocok. Coba kata kunci lain.</div>'}}
+document.querySelectorAll('[data-kind]').forEach(a=>a.addEventListener('click',()=>{$('kind').value=a.dataset.kind}));
+$('premiumBtn').addEventListener('click',()=>alert('Fitur Premium masih dalam tahap persiapan. Belum ada pembayaran yang diproses.'));
+</script>
+</body></html>
